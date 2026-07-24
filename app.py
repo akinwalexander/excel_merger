@@ -20,8 +20,6 @@ if uploaded_file:
 
     df = pd.read_excel(uploaded_file)
 
-     # Clean up column headers: strip leading/trailing whitespace so
-    # e.g. "ppn " or " insured" match the expected column names
     df.columns = df.columns.str.strip()
 
     required_columns = [
@@ -60,8 +58,6 @@ if uploaded_file:
     df["start_date"] = pd.to_datetime(df["start_date"], errors="coerce")
     df["end_date"] = pd.to_datetime(df["end_date"], errors="coerce")
 
-    # Strip stray leading/trailing/repeated whitespace from text values so
-    # e.g. "ABC123 " and "ABC123" are treated as the same group key
     text_columns = ["policy_code", "insured", "subrisk_name", "risk_name", "receipt_code"]
     for col in text_columns:
         df[col] = df[col].str.strip().str.replace(r"\s+", " ", regex=True)
@@ -100,7 +96,7 @@ if uploaded_file:
     rows_zeroed = 0
     skip_log = []
 
-    TOLERANCE = 0.01  # allows for floating-point rounding, e.g. 33.33+33.33+33.34
+    TOLERANCE = 0.01  
 
     for key, idx in groups.groups.items():
 
