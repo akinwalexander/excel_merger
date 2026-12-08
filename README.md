@@ -90,6 +90,7 @@ Then open the URL shown in the terminal, typically `http://localhost:8501`.
 - `Streamlit` not found: use `py -m streamlit run app.py` or add the Python Scripts folder to your PATH.
 - Missing columns: make sure the uploaded Excel includes every required heading exactly as listed.
 - Mixed-type or invalid `policy_code` / `insured` values: the app coerces these to strings for display compatibility.
+- 
 
 ## License
 
