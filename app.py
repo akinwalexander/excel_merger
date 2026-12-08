@@ -30,14 +30,14 @@ if uploaded_file:
         "gross_premium",
         "commission",
         "vat",
-        "net_premium",
-        "amount_received",
+        # "net_premium",
+        # "amount_received",
         "amount_remitted",
         "lodgement bank",
         "subrisk_name",
         "risk_name",
         "start_date",
-        "end_date",
+        # "end_date",
         "receipt_date",
         "receipt_code"
     ]
@@ -78,8 +78,8 @@ if uploaded_file:
         "gross_premium",
         "commission",
         "vat",
-        "net_premium",
-        "amount_received",
+        # "net_premium",
+        # "amount_received",
         "amount_remitted"
     ]
 
