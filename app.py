@@ -56,7 +56,7 @@ if uploaded_file:
     df["receipt_date"] = pd.to_datetime(df["receipt_date"], errors="coerce")
     df["receipt_code"] = df["receipt_code"].astype("string")
     df["start_date"] = pd.to_datetime(df["start_date"], errors="coerce")
-    df["end_date"] = pd.to_datetime(df["end_date"], errors="coerce")
+    # df["end_date"] = pd.to_datetime(df["end_date"], errors="coerce")
 
     text_columns = ["policy_code", "insured", "subrisk_name", "risk_name", "receipt_code"]
     for col in text_columns:
@@ -87,7 +87,8 @@ if uploaded_file:
         df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0)
 
     groups = df.groupby(
-        ["policy_code", "insured", "start_date", "end_date", "subrisk_name", "risk_name", "receipt_date", "receipt_code"],
+        ["policy_code", "insured", "start_date", # "end_date", 
+         "subrisk_name", "risk_name", "receipt_date", "receipt_code"],
         sort=False,
         dropna=False
     )
@@ -154,7 +155,7 @@ if uploaded_file:
                 "policy_code",
                 "insured",
                 "start_date",
-                "end_date",
+                # "end_date",
                 "subrisk_name",
                 "risk_name",
                 "receipt_date",
