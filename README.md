@@ -2,6 +2,8 @@
 
 A simple Streamlit app that processes Excel files containing insurance policy rows. The app merges rows for the same policy and insured party when the `ppn` share proportions sum to 100%, keeping numeric totals in the first row and zeroing duplicate rows.
 
+For workbooks with `policy_number`, `receipt_code`, and `TrackingNumber`, the app also supports merging rows with identical values in all three columns. It sums `sum_insured`, `gross_premium`, `commission`, and `amount_received` into the first row and zeroes those values in duplicate rows.
+
 ## Features
 
 - Upload `.xlsx` files through a browser UI
@@ -30,6 +32,16 @@ The input Excel file must contain all of the following columns:
 - `start_date`
 - `end_date`
 - `receipt_date`
+
+The matching-key workflow requires:
+
+- `policy_number`
+- `receipt_code`
+- `TrackingNumber`
+- `sum_insured`
+- `gross_premium`
+- `commission`
+- `amount_received`
 
 ## Prerequisites
 
@@ -67,17 +79,16 @@ Then open the URL shown in the terminal, typically `http://localhost:8501`.
 ## How It Works
 
 1. Upload an Excel file.
-2. The app checks that all required columns exist.
-3. It converts `ppn` values from strings like `33.33%` to numeric values.
-4. Rows are grouped by:
+2. The app selects a workflow based on the input columns and checks that its required columns exist.
+3. For the `ppn` workflow, it converts values from strings like `33.33%` to numeric values and groups by:
    - `policy_code`
    - `insured`
    - `start_date`
    - `end_date`
    - `subrisk_name`
    - `receipt_date`
-5. If a group contains no 100% row and the sum of `ppn` values is exactly 100, the app keeps the first row and sets numeric totals in that row.
-6. Duplicate rows in the group have the numeric columns zeroed.
+4. For the matching-key workflow, rows are grouped by `policy_number`, `receipt_code`, and `TrackingNumber`.
+5. In either workflow, qualifying groups keep numeric totals in their first row; duplicate rows have the workflow's numeric columns zeroed.
 
 ## Output
 
